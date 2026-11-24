@@ -1,4 +1,4 @@
-import styles from "./Button.module.css";
+import styles from "./Button.module.css"
 
 function Button({children, onClick, type = "button", disabled = false}) {
   return (

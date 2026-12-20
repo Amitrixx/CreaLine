@@ -41,40 +41,24 @@ function LoginPage() {
   };
 
   return (
-    <div>
-      <h2>Вход</h2>
-
-      {error && (
-        <p style={{ color: "red", marginBottom: "1rem" }}>
-          {error}
-        </p>
-      )}
-
-      <form
-        onSubmit={handleSubmit}
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "10px",
-          maxWidth: "350px",
-        }}
-      >
+    <div style={{ maxWidth: '350px', margin: '50px auto', padding: '20px', fontFamily: 'Arial' }}>
+      <h2>Вход в кабинет</h2>
+      <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
         <input
-          type="text"
-          placeholder="Никнейм"
-          value={nickname}
-          onChange={(e) => setNickname(e.target.value)}
-          autoComplete="username"
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
           required
+          style={{ padding: '10px' }}
         />
-
         <input
           type="password"
           placeholder="Пароль"
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          autoComplete="current-password"
+          onChange={e => setPassword(e.target.value)}
           required
+          style={{ padding: '10px' }}
         />
 
         <Button type="submit" disabled={loading}>
